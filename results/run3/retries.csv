@@ -1,0 +1,7 @@
+condition,process_launches,restarts_after_drop,discarded_invalid_episodes,crashed_launches,episodes_not_in_first_launch
+C0,1,0,0,0,0
+C1,4,3,0,0,48
+C2,5,4,0,0,34
+C3,5,4,0,0,35
+C4,4,2,0,1,48
+C5,5,3,1,0,37

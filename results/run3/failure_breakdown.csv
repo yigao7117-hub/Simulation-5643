@@ -1,0 +1,7 @@
+condition,manipulation_drop,timeout_fail_grasp_green,timeout_fail_grasp_red,timeout_fail_stack_green,timeout_fail_stack_red,wrong_object
+C0,0,5,0,8,0,0
+C1,3,9,0,11,2,2
+C2,4,11,0,19,2,6
+C3,4,12,0,12,1,12
+C4,2,16,1,15,3,8
+C5,3,15,1,16,1,4

@@ -1,0 +1,10 @@
+time,condition,attempt,event,episode,seed,detail
+2026-11-12 20:38:19,C5,1,process_start,,,gpu=NVIDIA GeForce RTX 5090
+2026-11-12 20:55:40,C5,1,restart_after_drop,12,1012,drop at step 396
+2026-11-12 20:56:07,C5,2,process_start,,,gpu=NVIDIA GeForce RTX 5090
+2026-11-12 20:59:03,C5,2,restart_after_drop,15,1015,drop at step 367
+2026-11-12 20:59:29,C5,3,process_start,,,gpu=NVIDIA GeForce RTX 5090
+2026-11-12 21:23:38,C5,3,restart_after_drop,32,1032,drop at step 425
+2026-11-12 21:24:04,C5,4,process_start,,,gpu=NVIDIA GeForce RTX 5090
+2026-11-12 21:41:58,C5,4,episode_discarded_invalid_drop,46,1046,dropped at step 3
+2026-11-12 21:42:24,C5,5,process_start,,,gpu=NVIDIA GeForce RTX 5090

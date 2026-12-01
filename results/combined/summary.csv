@@ -1,7 +1,7 @@
-condition,desc,episodes,successes,success_rate,ci95_low,ci95_high,run1_rate,run2_rate
-C0,original,100,79,0.79,0.7,0.858,0.86,0.72
-C1,+2 ordinary,100,48,0.48,0.385,0.577,0.46,0.5
-C2,+5 ordinary,100,13,0.13,0.078,0.21,0.16,0.1
-C3,+5 similar (cube+colour),100,14,0.14,0.085,0.221,0.1,0.18
-C4,"+5 cubes, ordinary colours",100,3,0.03,0.01,0.085,0.0,0.06
-C5,"+5 ordinary shapes, similar colours",100,14,0.14,0.085,0.221,0.16,0.12
+condition,desc,episodes,successes,success_rate,ci95_low,ci95_high,run1_rate,run2_rate,run3_rate
+C0,original,150,116,0.773,0.7,0.833,0.86,0.72,0.74
+C1,+2 ordinary,150,71,0.473,0.395,0.553,0.46,0.5,0.46
+C2,+5 ordinary,150,21,0.14,0.093,0.205,0.16,0.1,0.16
+C3,+5 similar (cube+colour),150,23,0.153,0.104,0.22,0.1,0.18,0.18
+C4,"+5 cubes, ordinary colours",150,8,0.053,0.027,0.102,0.0,0.06,0.1
+C5,"+5 ordinary shapes, similar colours",150,24,0.16,0.11,0.227,0.16,0.12,0.2

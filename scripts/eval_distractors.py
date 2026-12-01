@@ -35,6 +35,8 @@ CONDITIONS = {
 
 parser = argparse.ArgumentParser()
 parser.add_argument("--task", default="IsaacContrib-Stack-Cube-Franka-IK-Rel-Visuomotor")
+parser.add_argument("--task_variant", default="stack", choices=["stack", "place_red"],
+                    help="stack = Task A (red on blue, then green on red); place_red = Task B (red on blue only)")
 parser.add_argument("--condition", required=True, choices=list(CONDITIONS))
 parser.add_argument("--checkpoint", default=None)
 parser.add_argument("--num_episodes", type=int, default=20)
@@ -63,7 +65,8 @@ WRONG_Z = 0.08
 WARMUP_STEPS = 3
 INVALID_DROP_STEPS = 5
 STAGES = ["none", "grasped_red", "stacked_red", "grasped_green"]  # subtask_terms progression
-MILESTONES = ["grasp_1", "stack_1", "grasp_2"]  # -> grasped_red, stacked_red, grasped_green
+# grasp_1 -> grasped_red, stack_1 -> stacked_red, grasp_2 -> grasped_green (Task B ends at stack_1)
+MILESTONES = ["grasp_1", "stack_1", "grasp_2"] if args.task_variant == "stack" else ["grasp_1", "stack_1"]
 ATTEMPT = int(os.environ.get("EVAL_ATTEMPT", "1"))  # process launch number, set by run_eval_resilient.sh
 
 
@@ -175,7 +178,10 @@ def run_episode(env, policy, success_term, ep, out_dir, image_keys):
     elif wrong_steps > 0:
         failure = "wrong_object"
     else:
-        failure = {0: "fail_grasp_red", 1: "fail_stack_red", 2: "fail_grasp_green", 3: "fail_stack_green"}[stage]
+        names = {0: "fail_grasp_red", 1: "fail_stack_red", 2: "fail_grasp_green", 3: "fail_stack_green"}
+        if args.task_variant == "place_red":
+            names[2] = "fail_release_red"  # red is on blue but the gripper never released it / it did not settle
+        failure = names[stage]
         failure = "timeout_" + failure
 
     wall_s = time.perf_counter() - t_ep
@@ -199,7 +205,7 @@ def run_episode(env, policy, success_term, ep, out_dir, image_keys):
         "max_stage": STAGES[stage], "failure_type": failure, "wrong_object_steps": wrong_steps,
         "min_ee_distractor_xy": round(min_d, 4) if dpos else "", "distractors": json.dumps(dpos),
         "step_grasp_red": first_step["grasp_1"] or "", "step_stack_red": first_step["stack_1"] or "",
-        "step_grasp_green": first_step["grasp_2"] or "", "step_first_wrong_object": first_wrong or "",
+        "step_grasp_green": first_step.get("grasp_2") or "", "step_first_wrong_object": first_wrong or "",
         "last_milestone_step": last_ms, "steps_after_last_milestone": steps - last_ms,
         "policy_calls": len(inf), "infer_ms_total": round(float(inf.sum()), 1),
         "infer_ms_mean": round(float(inf.mean()), 3), "infer_ms_p50": round(float(np.percentile(inf, 50)), 3),
@@ -224,6 +230,8 @@ def main():
     cfg.recorders = None
     cfg.num_rerenders_on_reset = 3  # otherwise the first frame after reset is stale (pre-reset scene)
     success_term = _prepare_success_term(cfg)
+    if args.task_variant == "place_red":  # same success test (placed, released, at rest) without the green cube
+        success_term.params["cube_3_cfg"] = None
     add_distractors(cfg, cond["kind"], cond["n"])
     image_keys = getattr(cfg, "image_obs_list", ["table_cam", "wrist_cam"])
 
@@ -287,7 +295,7 @@ def write_outputs(rows, out_dir, cond):
         summary = {
             "condition": args.condition, **cond, "episodes": len(rows), "successes": n_succ,
             "success_rate": n_succ / len(rows), "failure_types": fails, "checkpoint": args.checkpoint,
-            "seed_base": args.seed_base, "horizon": args.horizon,
+            "seed_base": args.seed_base, "horizon": args.horizon, "task_variant": args.task_variant,
         }
         with open(os.path.join(out_dir, "summary.json"), "w") as f:
             json.dump(summary, f, indent=2)

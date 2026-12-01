@@ -1,0 +1,56 @@
+{
+  "C0_vs_C1": {
+    "pairs": 50,
+    "C0_only_success": 20,
+    "C1_only_success": 6,
+    "mcnemar_exact_p": 0.0094
+  },
+  "C0_vs_C2": {
+    "pairs": 50,
+    "C0_only_success": 30,
+    "C2_only_success": 1,
+    "mcnemar_exact_p": 0.0
+  },
+  "C0_vs_C3": {
+    "pairs": 50,
+    "C0_only_success": 29,
+    "C3_only_success": 1,
+    "mcnemar_exact_p": 0.0
+  },
+  "C0_vs_C4": {
+    "pairs": 50,
+    "C0_only_success": 33,
+    "C4_only_success": 1,
+    "mcnemar_exact_p": 0.0
+  },
+  "C0_vs_C5": {
+    "pairs": 50,
+    "C0_only_success": 29,
+    "C5_only_success": 2,
+    "mcnemar_exact_p": 0.0
+  },
+  "C2_vs_C4": {
+    "pairs": 50,
+    "C2_only_success": 7,
+    "C4_only_success": 4,
+    "mcnemar_exact_p": 0.5488
+  },
+  "C2_vs_C5": {
+    "pairs": 50,
+    "C2_only_success": 3,
+    "C5_only_success": 5,
+    "mcnemar_exact_p": 0.7266
+  },
+  "C5_vs_C3": {
+    "pairs": 50,
+    "C5_only_success": 4,
+    "C3_only_success": 3,
+    "mcnemar_exact_p": 1.0
+  },
+  "C4_vs_C3": {
+    "pairs": 50,
+    "C4_only_success": 4,
+    "C3_only_success": 8,
+    "mcnemar_exact_p": 0.3877
+  }
+}

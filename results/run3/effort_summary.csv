@@ -1,0 +1,7 @@
+condition,episodes,policy_calls,infer_ms_per_call_mean,infer_ms_per_call_p95_mean,infer_ms_per_call_max,envstep_ms_mean,infer_s_per_episode_success,infer_s_per_episode_failure,calls_per_episode_success,calls_per_episode_failure,infer_s_total_failures,share_of_failure_inference_after_last_milestone,wall_s_per_episode_mean
+C0,50,19911,5.895,10.23,22.396,75.18,1.54,4.65,257.05,800.0,60.5,0.744,33.43
+C1,50,27912,7.113,15.6,32.69,103.75,2.31,5.39,318.83,762.19,145.4,0.813,65.46
+C2,50,36030,7.426,16.7,24.402,101.63,2.71,5.85,382.88,784.93,245.9,0.703,84.09
+C3,50,36124,7.569,16.49,24.489,114.96,3.64,5.87,468.33,778.27,240.6,0.736,94.08
+C4,50,38693,6.914,15.93,24.223,103.51,3.57,5.55,545.8,799.2,249.6,0.777,90.7
+C5,50,35254,6.687,16.37,24.41,100.3,3.06,5.13,446.6,769.7,205.2,0.73,79.6

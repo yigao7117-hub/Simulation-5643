@@ -1,0 +1,7 @@
+time,condition,attempt,event,episode,seed,detail
+2026-11-12 19:19:10,C4,1,process_start,,,gpu=NVIDIA GeForce RTX 5090
+2026-11-12 19:23:41,C4,1,restart_after_drop,1,1001,drop at step 770
+2026-11-12 19:24:08,C4,2,process_start,,,gpu=NVIDIA GeForce RTX 5090
+2026-11-12 19:45:40,C4,2,restart_after_drop,15,1015,drop at step 794
+2026-11-12 19:46:07,C4,3,process_start,,,gpu=NVIDIA GeForce RTX 5090
+2026-11-12 20:10:34,C4,4,process_start,,,gpu=NVIDIA GeForce RTX 5090

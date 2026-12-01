@@ -1,7 +1,19 @@
 condition,runs,seeds,same_outcome,agreement
 C0,run1 vs run2,50,35,0.7
+C0,run1 vs run3,50,34,0.68
+C0,run2 vs run3,50,39,0.78
 C1,run1 vs run2,50,40,0.8
+C1,run1 vs run3,50,44,0.88
+C1,run2 vs run3,50,46,0.92
 C2,run1 vs run2,50,41,0.82
+C2,run1 vs run3,50,40,0.8
+C2,run2 vs run3,50,45,0.9
 C3,run1 vs run2,50,42,0.84
+C3,run1 vs run3,50,42,0.84
+C3,run2 vs run3,50,46,0.92
 C4,run1 vs run2,50,47,0.94
+C4,run1 vs run3,50,45,0.9
+C4,run2 vs run3,50,46,0.92
 C5,run1 vs run2,50,44,0.88
+C5,run1 vs run3,50,44,0.88
+C5,run2 vs run3,50,46,0.92
