@@ -28,7 +28,9 @@ right C1 (+2 ordinary), bottom left C2 (+5 ordinary), bottom right C3 (+5 target
   Failed episodes almost always time out after partial progress, and **69–81% of their inference is spent after
   the last milestone was reached**.
 - **The simulator is not deterministic.** Rerunning a seed gives the same outcome in 68–94% of cases, so every
-  result is pooled over three independent runs.
+  Task A result is pooled over three independent runs.
+- **A second task confirms the main effect but not the shape effect.** On a shorter task (place red on blue),
+  five distractors still cut success from 98% to 36–44%, but all distractor types hurt about equally.
 
 ## Project phases
 
@@ -38,7 +40,7 @@ right C1 (+2 ordinary), bottom left C2 (+5 ordinary), bottom right C3 (+5 target
 | 1. Main experiment | Do distractors reduce success? Does the number of distractors matter? (C0–C3) | done (3 runs × 50 episodes) |
 | 2. Distractor type | For target-similar distractors, does shape or colour matter? (C4, C5: 2×2 ablation) | done (3 runs × 50 episodes) |
 | 2b. Failure and effort analysis | Where does the policy fail, and how much inference does it spend before failing? | done (runs 2 and 3, instrumented) |
-| 4. Second task | Do distractors affect a different task in the same way? (Task B: place red on blue) | in progress |
+| 4. Second task | Do distractors affect a different task in the same way? (Task B: place red on blue) | done (50 episodes per condition) |
 | 3. Mitigation | Does training with random distractors make the policy robust? | planned, after phase 4 |
 
 Phase 4 was moved ahead of phase 3 after feedback on the midterm report, which asked for results across different
@@ -207,7 +209,7 @@ the affected episodes were rerun.
 | 1 vs 3 | 68% | 88% | 80% | 84% | 90% | 88% |
 | 2 vs 3 | 78% | 92% | 90% | 92% | 92% | 92% |
 
-## Phase 4: second task (in progress)
+## Phase 4: second task
 
 **Task B: place red on blue.** The robot picks up the red cube and places it on the blue cube. This is the first
 half of Task A. It uses the same scene, cameras, robot and distractor conditions, so only the task changes: Task B
@@ -220,11 +222,63 @@ is shorter (about 100 demo steps instead of 239) and has one placement instead o
 | Demos | 1000 Mimic demos, 239 steps | the same 1000 demos, cut 10 steps after red is released on blue (100–108 steps) |
 | Horizon | 800 steps | 335 steps (same horizon-to-demo-length ratio) |
 | Policy | BC-RNN-GMM, same config | BC-RNN-GMM, same config, trained separately (500 epochs) |
-| Checkpoint selection | C0, seeds 1000–1005 | C0, seeds 2000–2009 (no overlap with the evaluation seeds) |
-| Evaluation | C0–C5, seeds 1000–1049, 3 runs | C0–C5, seeds 1000–1049, 2 runs |
+| Checkpoint selection | C0, seeds 1000–1005 | C0, seeds 2000–2009 (no overlap with the evaluation seeds): epoch 200 0/10, 300–500 10/10, epoch 500 used |
+| Evaluation | C0–C5, seeds 1000–1049, 3 runs | C0–C5, seeds 1000–1049, 2 runs (identical, see below) |
 
-The green cube stays in the scene in Task B, where it acts as one more distractor that the policy has seen during
-training. Results will be added to `results/task_b/`.
+The green cube stays in the scene in Task B, where it acts as one more object that the policy has seen during
+training.
+
+**Results.** Task B was run twice on an otherwise idle GPU, and the two runs gave the same outcome for all 300
+seed–condition pairs (even the step counts matched in 298 of 300 episodes). The second run therefore adds no new
+information, and the table counts each seed once (50 episodes per condition). Paired tests compare conditions on
+the same seed.
+
+| Condition | Task A success (n=150) | Task B success (n=50) | Task B 95% CI | Task B vs. C0 (exact McNemar) | Share of C0 kept, A / B |
+|---|---|---|---|---|---|
+| C0 | 0.77 | **0.98** | 0.90–1.00 | – | – |
+| C1 | 0.47 | **0.66** | 0.52–0.78 | 16 lost, 0 gained, p < 0.001 | 61% / 67% |
+| C2 | 0.14 | **0.36** | 0.24–0.50 | 32 lost, 1 gained, p < 0.001 | 18% / 37% |
+| C3 | 0.15 | **0.42** | 0.29–0.56 | 28 lost, 0 gained, p < 0.001 | 20% / 43% |
+| C4 | 0.05 | **0.36** | 0.24–0.50 | 31 lost, 0 gained, p < 0.001 | 7% / 37% |
+| C5 | 0.16 | **0.44** | 0.31–0.58 | 27 lost, 0 gained, p < 0.001 | 21% / 45% |
+
+<img src="media/success_by_task.png" width="640">
+
+Task B shape × colour ablation (50 pairs each): C2 vs C4 6/6, p = 1.0; C2 vs C5 9/13, p = 0.52; C5 vs C3 11/10,
+p = 1.0; C4 vs C3 5/8, p = 0.58. None of the four comparisons is significant.
+
+**Failure mode and effort in Task B** (50 episodes per condition; GPU idle, so the latencies are clean):
+
+| Condition | Failures | Never grasped red | Stuck holding red | Red on blue, not released | Wrong object | Calls per success | ms per call (mean / p95) |
+|---|---|---|---|---|---|---|---|
+| C0 | 1 | 0 | 1 | 0 | 0 | 106 | 5.0 / 5.9 |
+| C1 | 17 | 2 | 12 | 3 | 3 | 110 | 5.0 / 5.9 |
+| C2 | 32 | 16 | 12 | 4 | 6 | 131 | 5.0 / 5.9 |
+| C3 | 29 | 13 | 13 | 3 | 6 | 142 | 5.0 / 5.9 |
+| C4 | 32 | 17 | 14 | 1 | 8 | 142 | 5.0 / 5.9 |
+| C5 | 28 | 7 | 16 | 5 | 7 | 121 | 5.1 / 6.1 |
+
+"Never grasped red", "stuck holding red" and "not released" are the last milestone reached; "wrong object" counts
+failed episodes in which the gripper closed over a distractor. One C2 failure was a cube drop; all other failures
+were timeouts.
+
+Findings:
+- **Distractors hurt both tasks, by about the same number of percentage points.** Five distractors remove 54–62
+  points of success in Task B and 61–72 points in Task A; two distractors remove about 30 points in both.
+- **The shorter task keeps a larger share of its clean performance.** With five distractors Task B keeps 37–45% of
+  its C0 success, Task A only 7–21%. A two-stage task has two chances to fail.
+- **The shape effect does not transfer.** In Task A, target-sized cubes in ordinary colours (C4) were clearly the
+  worst distractor. In Task B all five-distractor conditions are statistically the same (36–44%). Which distractor
+  property matters therefore depends on the task (or on the policy trained for it).
+- **The failures happen at a different stage.** Task A failures almost always came after the red cube was stacked
+  (only 4 of 87 C2 failures stopped before that). In Task B, half of the five-distractor failures never grasp the red
+  cube at all (13–17 of 28–32 in C2–C4).
+- **Inference cost per call is unchanged by clutter.** With the GPU idle, a policy call takes 5.0 ms in every
+  condition (p95 5.9 ms) and a simulation step 50 ms. Clutter only adds calls: a success needs 106 calls in C0 and
+  up to 142 with five target-sized cubes (+34%, compared with about +100% in Task A).
+- **Determinism depends on conditions we do not control.** Task B runs on an idle GPU were identical, while Task A
+  runs on a shared GPU agreed only 68–94% of the time. We have not verified whether GPU sharing is the cause; the
+  tasks also differ in length.
 
 ## Experimental design details
 
@@ -272,6 +326,7 @@ scripts/
   run_eval_resilient.sh        reruns eval_distractors.py until done; logs every launch to attempts.csv
   run_all.sh                   all conditions sequentially (clean timing), then analysis
   run_task_b.sh                Task B pipeline: checkpoint selection, two evaluation runs, pooling
+  compare_tasks.py             Task A vs Task B table and figure
   run_when_idle.sh             waits until no other user is on the GPU, then runs run_all.sh
   analyze.py                   per-run analysis (rates, CIs, McNemar, failures, effort, retries)
   combine_runs.py              pooled analysis over repeated runs
@@ -280,10 +335,11 @@ results/
   combined/                    Task A main results: runs 1-3 pooled (summary, paired tests, effort, timing, retries)
   run1/                        run 1: C0-C5 x 50 episodes
   run2/, run3/                 runs 2 and 3: C0-C5 x 50 episodes, instrumented (traces/, attempts.csv, events.csv)
-  task_b/                      Task B: checkpoint_selection/, run1/, run2/, combined/
+  task_b/                      Task B: checkpoint_selection/, run1/, run2/ (identical to run1), combined/
+  task_comparison/             Task A vs Task B success per condition
   checkpoint_selection/        C0 success of epochs 100-480
   layout_preview/              first frames of the C2-C5 layouts
-media/                         comparison videos (run 1, seeds 1000/1001/1003), success-rate figure
+media/                         comparison videos (run 1, seeds 1000/1001/1003), success-rate figures
 ```
 
 Not tracked (see `.gitignore`):

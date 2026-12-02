@@ -1,0 +1,7 @@
+condition,step_grasp_red_mean,step_stack_red_mean,step_grasp_green_mean,success_steps_mean,fail_last_milestone_step_mean,fail_steps_after_last_milestone_mean,fail_first_wrong_object_step_mean,fail_timeout,fail_drop,fail_last_milestone=none,fail_last_milestone=grasped_red,fail_last_milestone=stacked_red,fail_last_milestone=grasped_green
+C0,48.08,105.22,,105.57,53.0,282.0,,1,0,0,1,0,0
+C1,57.62,106.17,,109.76,74.0,261.0,182.0,17,0,2,12,3,0
+C2,68.79,130.77,,128.89,50.66,280.25,208.5,31,1,16,12,4,0
+C3,55.03,136.46,,141.62,36.72,298.28,163.17,29,0,13,13,3,0
+C4,56.3,139.47,,142.06,28.84,306.16,206.12,32,0,17,14,1,0
+C5,55.51,114.67,,120.82,51.71,283.29,177.71,28,0,7,16,5,0

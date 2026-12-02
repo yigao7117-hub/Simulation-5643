@@ -1,0 +1,7 @@
+condition,runs,seeds,same_outcome,agreement
+C0,run1 vs run2,50,50,1.0
+C1,run1 vs run2,50,50,1.0
+C2,run1 vs run2,50,50,1.0
+C3,run1 vs run2,50,50,1.0
+C4,run1 vs run2,50,50,1.0
+C5,run1 vs run2,50,50,1.0

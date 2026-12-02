@@ -1,0 +1,7 @@
+condition,failures,timeout,drop,stuck_after_none,stuck_after_grasped_red,stuck_after_stacked_red,stuck_after_grasped_green,step_grasp_red,step_stack_red,step_grasp_green,fail_last_milestone_step,fail_steps_after_last_milestone,fail_first_wrong_object_step
+C0,2,2,0,0,2,0,0,48.08,105.22,,53.0,282.0,
+C1,34,34,0,4,24,6,0,57.62,106.17,,74.0,261.0,182.0
+C2,64,62,2,32,24,8,0,68.78,131.45,,50.55,280.36,203.0
+C3,58,58,0,26,26,6,0,55.03,136.46,,36.72,298.28,163.17
+C4,64,64,0,34,28,2,0,56.3,139.47,,28.84,306.16,206.12
+C5,56,56,0,14,32,10,0,55.51,114.67,,51.71,283.29,177.71

@@ -1,0 +1,16 @@
+{
+  "condition": "C0",
+  "kind": "ordinary",
+  "n": 0,
+  "desc": "original scene",
+  "episodes": 10,
+  "successes": 0,
+  "success_rate": 0.0,
+  "failure_types": {
+    "timeout_fail_grasp_red": 10
+  },
+  "checkpoint": "checkpoints/bc_rnn_image/IsaacContrib-Stack-Cube-Franka-IK-Rel-Visuomotor/bc_rnn_image_franka_place_red/20261201140709/models/model_epoch_200.pth",
+  "seed_base": 2000,
+  "horizon": 335,
+  "task_variant": "place_red"
+}

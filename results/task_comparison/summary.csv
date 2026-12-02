@@ -1,0 +1,13 @@
+task,condition,episodes,successes,success_rate,ci95_low,ci95_high,drop_vs_C0,share_of_C0_kept
+Task A (two-layer stack),C0,150,116,0.773,0.7,0.833,0.0,1.0
+Task A (two-layer stack),C1,150,71,0.473,0.395,0.553,0.3,0.612
+Task A (two-layer stack),C2,150,21,0.14,0.093,0.205,0.633,0.181
+Task A (two-layer stack),C3,150,23,0.153,0.104,0.22,0.62,0.198
+Task A (two-layer stack),C4,150,8,0.053,0.027,0.102,0.72,0.069
+Task A (two-layer stack),C5,150,24,0.16,0.11,0.227,0.613,0.207
+Task B (place red on blue),C0,50,49,0.98,0.895,0.996,0.0,1.0
+Task B (place red on blue),C1,50,33,0.66,0.522,0.776,0.32,0.673
+Task B (place red on blue),C2,50,18,0.36,0.241,0.499,0.62,0.367
+Task B (place red on blue),C3,50,21,0.42,0.294,0.558,0.56,0.429
+Task B (place red on blue),C4,50,18,0.36,0.241,0.499,0.62,0.367
+Task B (place red on blue),C5,50,22,0.44,0.312,0.577,0.54,0.449

@@ -1,0 +1,10 @@
+comparison,pairs,only_first_success,only_second_success,mcnemar_exact_p
+C0 vs C1,100,32,0,0.0
+C0 vs C2,100,64,2,0.0
+C0 vs C3,100,56,0,0.0
+C0 vs C4,100,62,0,0.0
+C0 vs C5,100,54,0,0.0
+C2 vs C4,100,12,12,1.0
+C2 vs C5,100,18,26,0.2912
+C5 vs C3,100,22,20,0.8776
+C4 vs C3,100,10,16,0.3269

@@ -1,0 +1,19 @@
+{
+  "condition": "C3",
+  "kind": "similar",
+  "n": 5,
+  "desc": "+5 target-similar distractors",
+  "episodes": 50,
+  "successes": 21,
+  "success_rate": 0.42,
+  "failure_types": {
+    "timeout_fail_release_red": 3,
+    "timeout_fail_stack_red": 9,
+    "timeout_fail_grasp_red": 11,
+    "wrong_object": 6
+  },
+  "checkpoint": "checkpoints/bc_rnn_image/IsaacContrib-Stack-Cube-Franka-IK-Rel-Visuomotor/bc_rnn_image_franka_place_red/20261201140709/models/model_epoch_500.pth",
+  "seed_base": 1000,
+  "horizon": 335,
+  "task_variant": "place_red"
+}
